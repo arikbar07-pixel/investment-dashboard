@@ -1552,3 +1552,19 @@ body.light .content-card .perf-chart-section {
 .m-details-btn.open { background: var(--primary-dim); }
 @media (hover: hover) { .m-details-btn:hover { background: var(--primary-dim); } }
 body:not(.mobile-mode) .m-details-btn { margin-bottom: 16px; border-radius: 18px; font-size: 16px; }
+
+/* ── iOS: date inputs ignore width:100% unless the native look is reset ─── */
+.form-slide-field input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  line-height: 1.3;
+}
+.form-slide-field input[type="date"]::-webkit-date-and-time-value { text-align: right; }
+/* Form panel never wider than the screen, and below the status bar */
+.form-panel { max-width: 100vw; overflow-x: hidden; }
+.form-panel-topbar { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+body.mobile-mode .form-panel-topbar { padding-top: 18px; }
