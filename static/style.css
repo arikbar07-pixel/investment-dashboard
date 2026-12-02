@@ -1569,3 +1569,17 @@ body:not(.mobile-mode) .m-details-btn { margin-bottom: 16px; border-radius: 18px
 .form-panel { max-width: 100vw; overflow-x: hidden; }
 .form-panel-topbar { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
 body.mobile-mode .form-panel-topbar { padding-top: 18px; }
+
+/* ── Phone: solid top and bottom bars ───────────────────────────────────────
+   The bars were semi-transparent with blur, so the glow and cards behind them
+   showed through and the top looked washed out / dimmed. */
+body.mobile-mode .top-nav,
+body.mobile-mode .mobile-nav {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body.mobile-mode .ambient-bg { display: none; }
+body.light.mobile-mode .top-nav,
+body.light.mobile-mode .mobile-nav { background: #ffffff; }
+body.mobile-mode .nav-title { color: var(--primary); opacity: 1; }
