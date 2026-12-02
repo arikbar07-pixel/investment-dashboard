@@ -50,8 +50,13 @@ var CRYPTO_TABS = ['BTC', 'ETH'];
 // --- Boot ---
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Apply view mode (mobile/desktop) chosen at login
+  // Layout follows the screen size automatically
   applyMode(getViewMode());
+  try { localStorage.removeItem('viewMode'); } catch(e) {}  // old manual choice, no longer used
+  var mq = window.matchMedia(MOBILE_QUERY);
+  var onScreenChange = function() { if (getViewMode() !== (isMobile() ? 'mobile' : 'desktop')) relayout(); };
+  if (mq.addEventListener) mq.addEventListener('change', onScreenChange);
+  else if (mq.addListener) mq.addListener(onScreenChange);
 
   startClock();
   setupAutocomplete();
@@ -59,12 +64,11 @@ document.addEventListener('DOMContentLoaded', function() {
   if (localStorage.getItem('theme') === 'light') applyTheme('light');
 });
 
+// Phone layout on screens up to 900px wide (phones, small tablets, narrow windows)
+var MOBILE_QUERY = '(max-width: 900px)';
+
 function getViewMode() {
-  var saved = null;
-  try { saved = localStorage.getItem('viewMode'); } catch(e) {}
-  if (saved === 'mobile' || saved === 'desktop') return saved;
-  // No explicit choice yet: phone-sized screens get the mobile layout
-  return window.matchMedia('(max-width: 768px)').matches ? 'mobile' : 'desktop';
+  return window.matchMedia(MOBILE_QUERY).matches ? 'mobile' : 'desktop';
 }
 
 function isMobile() {
@@ -73,20 +77,12 @@ function isMobile() {
 
 function applyMode(mode) {
   document.body.classList.toggle('mobile-mode', mode === 'mobile');
-  var btn = document.getElementById('btn-mode-toggle');
-  if (btn) {
-    btn.innerHTML = '<span class="material-symbols-outlined">' +
-      (mode === 'mobile' ? 'desktop_windows' : 'smartphone') + '</span>';
-    btn.title = mode === 'mobile' ? 'עבור לתצוגת מחשב' : 'עבור לתצוגת טלפון';
-  }
 }
 
-function toggleMode() {
-  var next = getViewMode() === 'mobile' ? 'desktop' : 'mobile';
-  try { localStorage.setItem('viewMode', next); } catch(e) {}
-  applyMode(next);
+// Screen crossed the breakpoint (window resized / device rotated): switch layout
+function relayout() {
+  applyMode(getViewMode());
   renderMobileNav();
-  if (S.formOpen) toggleForm();
   renderActiveTab();
   if (S.chartTicker) loadChart(S.chartRange);
 }

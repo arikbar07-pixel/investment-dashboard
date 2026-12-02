@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
-  <link rel="stylesheet" href="/static/style.css?v=12">
+  <link rel="stylesheet" href="/static/style.css?v=13">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#2e62f6">
   <meta name="mobile-web-app-capable" content="yes">
@@ -20,11 +20,9 @@
 </head>
 <body>
   <script>
-    // Apply mobile mode before first paint (no flash of desktop layout)
+    // Layout follows the screen size: phone layout up to 900px wide (before first paint)
     try {
-      var _vm = localStorage.getItem('viewMode') ||
-        (window.matchMedia('(max-width: 768px)').matches ? 'mobile' : 'desktop');
-      if (_vm === 'mobile') document.body.classList.add('mobile-mode');
+      if (window.matchMedia('(max-width: 900px)').matches) document.body.classList.add('mobile-mode');
     } catch (e) {}
   </script>
 
@@ -46,7 +44,6 @@
       <div class="clock" id="clock"></div>
       <span class="nav-rate" id="nav-rate">—</span>
       <button class="btn-theme" id="theme-btn" onclick="toggleTheme()" title="החלף מצב תצוגה">●</button>
-      <button class="btn-mode-toggle" id="btn-mode-toggle" onclick="toggleMode()" title="החלף מוד"></button>
       <a href="/logout" class="btn-nav-logout" title="יציאה">
         <span class="material-symbols-outlined" style="font-size:18px">logout</span>
       </a>
@@ -187,7 +184,7 @@
   <!-- ═══ MOBILE BOTTOM NAV ════════════════════════════════════════════════ -->
   <nav class="mobile-nav" id="mobile-nav"></nav>
 
-  <script src="/static/app.js?v=9"></script>
+  <script src="/static/app.js?v=10"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/static/sw.js');
