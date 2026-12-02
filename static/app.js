@@ -89,6 +89,9 @@ function relayout() {
 
 function applyTheme(theme) {
   document.body.classList.toggle('light', theme === 'light');
+  // Status-bar / browser tint follows the page background (a bright color here tints the top on iOS)
+  var meta = document.getElementById('meta-theme-color');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#111317');
   var btn = document.getElementById('theme-btn');
   if (btn) btn.textContent = '●';
   var panel = document.getElementById('chart-panel');
