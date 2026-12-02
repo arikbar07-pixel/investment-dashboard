@@ -921,6 +921,7 @@ tr.tr-group-label td {
    RESPONSIVE
    ═══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 900px) {
+  .ambient-bg { display: none; }
   .sidebar { display: none; }
   .main-layout { margin-right: 0; }
   .mobile-nav { display: flex; }
