@@ -1,4 +1,4 @@
-const CACHE = 'equityflow-v17';
+const CACHE = 'equityflow-v18';
 const STATIC = [
   '/',
   '/static/app.js',

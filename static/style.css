@@ -969,7 +969,8 @@ tr.tr-group-label td {
 body.mobile-mode {
   --nav-h:     54px;
   --mnav-h:    60px;
-  --safe-top:  env(safe-area-inset-top, 0px);
+  /* status-bar inset + up to 16px extra (only on phones with a status-bar inset) so the bar sits below the area iOS dims */
+  --safe-top:  calc(env(safe-area-inset-top, 0px) + min(env(safe-area-inset-top, 0px), 16px));
   --safe-bot:  env(safe-area-inset-bottom, 0px);
   --gutter:    14px;
   -webkit-tap-highlight-color: transparent;
